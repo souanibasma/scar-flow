@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: scarflow, POSTGRES_DB: scarflow, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}" }
+    volumes: ["dbdata:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U scarflow"], interval: 3s, retries: 20 }
+  app:
+    build: .
+    env_file: .env
+    environment: { DATABASE_URL: "postgresql+psycopg://scarflow:${POSTGRES_PASSWORD}@db:5432/scarflow" }
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on: { db: { condition: service_healthy } }
+volumes: { dbdata: {} }

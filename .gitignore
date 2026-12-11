@@ -1,0 +1,40 @@
+# ── Secrets: never commit ─────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ── Local PostgreSQL cluster created by scripts/local_db.py ──
+.pgdata/
+.pglog
+*.dump
+*.sql.gz
+
+# ── Python ─────────────────────────────────────────────
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ── Node / frontend build ──────────────────────────────
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# ── Logs, OS and editor files ──────────────────────────
+*.log
+logs/
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.claude/

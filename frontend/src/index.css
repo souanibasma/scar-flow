@@ -1,0 +1,58 @@
+@import '@fontsource-variable/geist';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Geist Variable', system-ui, sans-serif;
+  --color-ink: #030302;
+  --color-sub: #55554f;
+  --color-mute: #7c7c76;
+  --color-line: #e3e3df;
+  --color-plane: #f4f4f2;
+  --color-steel: #999999;
+  --color-blue: #3a5fb0;
+  --color-blue-bg: #edf1f9;
+  --color-good: #17694a;
+  --color-good-bg: #e7f3ed;
+  --color-warn: #8a5200;
+  --color-warn-bg: #fbf0dc;
+  --color-bad: #b3261e;
+  --color-bad-bg: #fbeae8;
+  --radius-sm: 2px;
+}
+
+@layer base {
+  html { font-size: 15px; -webkit-font-smoothing: antialiased; }
+  body { @apply bg-plane text-ink font-sans; }
+  button, [role='button'], select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-blue); outline-offset: 1px; }
+  th { font-weight: 500; }
+  ::-webkit-scrollbar { width: 9px; height: 9px; }
+  ::-webkit-scrollbar-thumb { background: #cfcfca; border: 2px solid var(--color-plane); }
+}
+
+@layer components {
+  .field { @apply h-9 w-full border border-line bg-white px-2.5 text-[0.93rem] outline-none transition-colors focus:border-ink disabled:bg-plane disabled:text-mute; }
+  textarea.field { @apply h-auto py-2; }
+  .num { font-variant-numeric: tabular-nums; }
+  .wide { font-stretch: 125%; letter-spacing: -0.02em; font-weight: 700; text-transform: uppercase; }
+}
+
+/* Motion: short, only on entering or changing state. */
+@keyframes rise { from { opacity: 0; transform: translateY(6px) } }
+@keyframes fade { from { opacity: 0 } }
+@keyframes slide { from { opacity: .4; transform: translateX(28px) } }
+@keyframes pop { from { opacity: 0; scale: .985 } }
+.page, .rise { animation: rise .22s ease-out }
+.overlay { animation: fade .16s ease-out }
+.drawer { animation: slide .22s cubic-bezier(.2, .8, .3, 1) }
+.modal, .tip { animation: pop .14s ease-out }
+[role='tabpanel'] { animation: fade .18s ease-out }
+.md > * + * { margin-top: .75rem }
+.md ul { list-style: disc; padding-inline-start: 1.25rem } .md ol { list-style: decimal; padding-inline-start: 1.35rem } .md li + li { margin-top: .3rem }
+.md h1, .md h2, .md h3, .md h4 { font-weight: 600; font-size: 1.05rem } .md code { background: var(--color-plane); padding: 0 .25rem; font-size: .9em }
+.md table { width: 100%; border-collapse: collapse; font-size: .93rem } .md th { color: var(--color-mute); font-size: .85rem; background: #fafaf9 } .md th, .md td { padding: .4rem .75rem; border-bottom: 1px solid var(--color-line); text-align: start } .md tr:last-child td { border: 0 }
+.md .tbl { overflow-x: auto; border: 1px solid var(--color-line) }
+@media print { body * { visibility: hidden } .printable, .printable * { visibility: visible } .printable { position: absolute; inset: 0 } }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
